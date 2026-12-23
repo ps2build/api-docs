@@ -27,7 +27,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Resolve target
         env:
@@ -39,7 +39,7 @@ jobs:
           echo "REPO=$IN_REPO" >> "$GITHUB_ENV"
           echo "TAG=$IN_TAG" >> "$GITHUB_ENV"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: ps2build/${{ env.REPO }}
           ref: ${{ env.TAG }}
@@ -57,7 +57,7 @@ jobs:
           (cd src && doxygen ../Doxyfile.run)
           test -f out/html/index.html
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: gh-pages
           path: site
